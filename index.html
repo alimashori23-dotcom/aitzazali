@@ -120,6 +120,34 @@ footer a{text-decoration:none}footer a:hover{color:var(--acc)}
 .frame{position:relative;height:min(88vh,calc((100vw - 32px)*16/9));aspect-ratio:9/16;max-width:100%;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 30px 90px rgba(0,0,0,.6)}
 .frame iframe{width:100%;height:100%;border:0;display:block}
 .x{position:absolute;z-index:2;top:8px;right:8px;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:22px;cursor:pointer}
+
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc);z-index:30;box-shadow:0 0 12px var(--acc)}
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(198,255,61,.09),transparent 65%);transform:translate(-50%,-50%);left:-999px;top:-999px;transition:left .25s ease-out,top .25s ease-out}
+.hero{position:relative}
+.hero::before{content:"";position:absolute;inset:-40px -50vw;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 60% 40%,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 60% 40%,#000 20%,transparent 70%);animation:gridm 18s linear infinite}
+@keyframes gridm{to{background-position:56px 56px}}
+.w{display:inline-block;opacity:0;transform:translateY(40%) rotate(3deg);filter:blur(6px);animation:wi .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes wi{to{opacity:1;transform:none;filter:none}}
+.rot{display:inline-block;color:var(--ink);font-weight:600;min-width:4.5em;transition:opacity .3s,transform .3s}
+.rot.out{opacity:0;transform:translateY(-6px)}
+.vid{background-size:112%;animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{from{background-position:40% 30%}to{background-position:60% 70%}}
+.phone .fade{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1.2s}
+.phone .fade.on{opacity:1}
+.phone .live{position:absolute;top:14px;left:14px;z-index:1;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;background:rgba(0,0,0,.55);padding:5px 10px;border-radius:999px}
+.phone .live i{width:7px;height:7px;border-radius:50%;background:#ff3b3b;animation:pulse 1.2s infinite}
+.card{transform-style:preserve-3d;will-change:transform;position:relative}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .3s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(198,255,61,.18),transparent 60%)}
+.card:hover::before{opacity:1}
+.s,.step,.stat{position:relative;overflow:hidden}
+.s::after,.step::after,.stat::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(198,255,61,.08),transparent 60%)}
+.s:hover::after,.step:hover::after,.stat:hover::after{opacity:1}
+.marq.rev .track{animation-direction:reverse;animation-duration:34s}
+.marq.rev{background:transparent;border-top:0}
+.marq.rev .track span{color:#4d4d55;font-size:clamp(18px,2vw,24px)}
+.btn.mag{transition:transform .15s ease-out,box-shadow .2s}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+@media(hover:none){#glow{display:none}}
 @media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.hero,.about{grid-template-columns:1fr}.steps,.svc{grid-template-columns:1fr}.c1{left:-6%}.c2{right:-6%}}
 @media(max-width:640px){.links{display:none}.grid{gap:12px}.card{padding:6px;border-radius:18px}.chip{display:none}}
@@ -127,6 +155,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--acc)}
 </style>
 </head>
 <body>
+<div id="prog"></div><div id="glow"></div>
 <nav><div class="wrap">
 <a class="logo" href="#top">Aitzaz<span>.</span></a>
 <div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#about">About</a><a href="#faq">FAQ</a></div>
@@ -134,20 +163,21 @@ footer a{text-decoration:none}footer a:hover{color:var(--acc)}
 </div></nav>
 <header class="wrap hero" id="top">
 <div>
-<div class="tag"><span class="dot"></span>Available for new projects</div>
+<div class="tag"><span class="dot"></span>Available now &middot; editing for <span class="rot" id="rot">Meta</span></div>
 <h1>Ads that stop the scroll, <em>and sell.</em></h1>
 <p>I'm Aitzaz, an AI video ads editor for DTC and ecommerce brands. I turn raw footage, UGC and AI into Meta, TikTok and Reels ads built for conversion, not just aesthetics.</p>
-<div class="ctas"><a class="btn" href="#contact">Start a project &rarr;</a><a class="btn ghost" href="#work">&#9654;&nbsp; Watch my work</a></div>
+<div class="ctas"><a class="btn mag" href="#contact">Start a project &rarr;</a><a class="btn ghost" href="#work">&#9654;&nbsp; Watch my work</a></div>
 <div class="trust"><div><b>3,000+</b>ads edited</div><div><b>20+</b>DTC brands</div><div><b>4+ yrs</b>in paid social</div></div>
 </div>
 <div class="reel rv">
 <div class="chip c1">&#127919; Hook in the <b>first 3s</b></div>
 <div class="chip c2">&#128200; Built to <b>convert</b></div>
-<button class="vid phone" data-id="1c9iRxESOgSGguPnZ_cuG6brnIVfBmPHj" aria-label="Play showreel"><span class="pb">&#9654;</span><span class="lb">Showreel<small>Tap to watch</small></span></button>
+<button class="vid phone" data-id="1c9iRxESOgSGguPnZ_cuG6brnIVfBmPHj" aria-label="Play showreel"><span class="live"><i></i>Showreel</span><span class="pb">&#9654;</span><span class="lb">Watch the reel<small>Tap to watch</small></span></button>
 <div class="tl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="ph"></span></div>
 </div>
 </header>
 <div class="marq" aria-label="Brands I have edited for"><div class="track" id="track"></div></div>
+<div class="marq rev" aria-hidden="true"><div class="track" id="track2"></div></div>
 <section class="band" id="work"><div class="wrap">
 <div class="rv"><span class="kick">Selected work</span><h2>Ads made for the feed</h2>
 <p class="lead">A few recent creatives. Tap any ad to watch it full screen.</p></div>
@@ -237,6 +267,34 @@ document.getElementById("copy").addEventListener("click",function(){
 function count(el){var n=+el.dataset.n,s=el.dataset.s||"",t0=null;function f(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1400,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(n*e).toLocaleString()+s;if(p<1)requestAnimationFrame(f);}requestAnimationFrame(f);}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");var b=e.target.querySelector("[data-n]");if(b)count(b);io.unobserve(e.target);}});},{threshold:.15});
 document.querySelectorAll(".rv").forEach(function(el){io.observe(el);});
+
+(function(){
+var red=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var tools=["Meta Ads","TikTok Ads","Instagram Reels","AI UGC","Hooks that convert","After Effects","CapCut Pro","Higgsfield","HeyGen","ElevenLabs"];
+document.getElementById("track2").innerHTML=tools.concat(tools,tools).map(function(x){return "<span>"+x+"</span>";}).join("");
+var h=document.querySelector(".hero h1");
+if(h&&!red){var d=0;function wrap(n){Array.prototype.slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(p){if(!p.trim()){f.appendChild(document.createTextNode(p));return;}var s=document.createElement("span");s.className="w";s.style.animationDelay=(d+=0.08)+"s";s.textContent=p;f.appendChild(s);});n.replaceChild(f,c);}else wrap(c);});}wrap(h);}
+var words=["Meta","TikTok","Reels","AI ads"],wi=0,rot=document.getElementById("rot");
+setInterval(function(){rot.classList.add("out");setTimeout(function(){wi=(wi+1)%words.length;rot.textContent=words[wi];rot.classList.remove("out");},300);},2200);
+var ph=document.querySelector(".phone"),ids=["1c9iRxESOgSGguPnZ_cuG6brnIVfBmPHj"].concat(vids.map(function(v){return v[0];}));
+var layers=ids.map(function(id){var l=document.createElement("span");l.className="fade";l.style.backgroundImage='url("https://drive.google.com/thumbnail?id='+id+'&sz=w800")';ph.insertBefore(l,ph.firstChild);return l;});
+var k=0;layers[0].classList.add("on");
+if(!red)setInterval(function(){layers[k].classList.remove("on");k=(k+1)%layers.length;layers[k].classList.add("on");},2600);
+var prog=document.getElementById("prog");
+window.addEventListener("scroll",function(){var m=document.documentElement.scrollHeight-innerHeight;prog.style.width=(m>0?scrollY/m*100:0)+"%";},{passive:true});
+var g=document.getElementById("glow");
+window.addEventListener("pointermove",function(e){g.style.left=e.clientX+"px";g.style.top=e.clientY+"px";},{passive:true});
+document.querySelectorAll(".card,.s,.step,.stat").forEach(function(c){
+  c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty("--mx",x+"px");c.style.setProperty("--my",y+"px");
+    if(c.classList.contains("card")&&!red){var rx=(y/r.height-.5)*-8,ry=(x/r.width-.5)*8;c.style.transform="perspective(800px) rotateX("+rx+"deg) rotateY("+ry+"deg) translateY(-6px)";}});
+  c.addEventListener("pointerleave",function(){c.style.transform="";});
+});
+document.querySelectorAll(".btn.mag,nav .btn").forEach(function(b){
+  b.addEventListener("pointermove",function(e){if(red)return;var r=b.getBoundingClientRect();b.style.transform="translate("+((e.clientX-r.left-r.width/2)*.18)+"px,"+((e.clientY-r.top-r.height/2)*.3)+"px)";});
+  b.addEventListener("pointerleave",function(){b.style.transform="";});
+});
+document.querySelectorAll(".grid .card,.svc .s,.steps .step,.stats .stat").forEach(function(el,i){el.classList.add("d"+(i%4));});
+})();
 document.getElementById("y").textContent=new Date().getFullYear();
 </script>
 </body>
