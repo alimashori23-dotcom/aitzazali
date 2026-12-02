@@ -72,9 +72,9 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;min-heig
 footer{padding:30px 0;color:var(--mute);font-size:14px;text-align:center}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.88);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:56px 16px 16px}
 .modal.open{display:flex}
-.frame{height:min(86vh,calc((100vw - 32px)*16/9));aspect-ratio:9/16;max-width:100%;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.frame{position:relative;height:min(86vh,calc((100vw - 32px)*16/9));aspect-ratio:9/16;max-width:100%;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 30px 90px rgba(0,0,0,.6)}
 .frame iframe{width:100%;height:100%;border:0;display:block}
-.x{position:absolute;top:12px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:22px;cursor:pointer}
+.x{position:absolute;z-index:2;top:8px;right:8px;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:22px;cursor:pointer}
 @media(max-width:860px){.hero,.about{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 @media(max-width:600px){.links{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -142,8 +142,7 @@ footer{padding:30px 0;color:var(--mute);font-size:14px;text-align:center}
 </div></div></section>
 <footer>&copy; <span id="y"></span> Aitzaz Ali &middot; AI Video Ads Editor</footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Video player">
-<button class="x" id="close" aria-label="Close">&times;</button>
-<div class="frame" id="frame"></div>
+<div class="frame"><div id="frame" style="width:100%;height:100%"></div><button class="x" id="close" aria-label="Close">&times;</button></div>
 </div>
 <script>
 var vids=["1x4vuktUzZxQZ_rcH9lKt7ZcnPl8eJ-5a","1bedLzwucd1iCA62I_K2SViM4v1KZarw7","1d1HXmxdT7tJIengRxEkVVKdvngwvOUVW","1DfBsXbETPdBlc5yyI1XOAq2WweWiuL8S"];
